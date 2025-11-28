@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Integritas & Disiplin ASN (5 Fokus)</title>
+    <!-- Google Font: Poppins for modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Global Styles and Reset */
+        :root {
+            --color-dark: #1f2937;
+            --color-light: #f9fafb;
+            --color-text: #374151;
+            --font-main: 'Poppins', sans-serif;
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--color-light);
+            color: var(--color-text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styling */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            border-radius: 16px; 
+            background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%); /* Header Gradient: Violet */
+            color: white;
+            box-shadow: 0 10px 20px rgba(124, 58, 237, 0.3);
+        }
+
+        header h1 {
+            font-size: clamp(1.8em, 4vw, 2.8em);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: clamp(0.9em, 2vw, 1.1em);
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        /* Card Grid Layout (Responsive) */
+        .card-grid {
+            display: grid;
+            /* Use flexible columns, max 2 columns on large screens */
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+            justify-content: center; /* Center the grid items */
+        }
+        
+        /* Card Spanning for Layout Variety (Card 1) */
+        .card-span-2 {
+            grid-column: span 1;
+        }
+        @media (min-width: 900px) {
+            /* At least tablet size, make the first card span two columns */
+            .card-span-2 {
+                grid-column: span 2;
+            }
+        }
+
+        /* Card Styling (Robust and Pixar Art Style) */
+        .card {
+            background-color: white;
+            border-radius: 24px; 
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15); 
+            color: var(--color-dark);
+            border: 1px solid #e5e7eb;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Card Header with Gradient Background */
+        .card-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 30px;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            height: 100px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Icon Styling (Pixar Art Interpretation) */
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            padding: 10px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.4), 0 3px 8px rgba(0, 0, 0, 0.4); 
+        }
+
+        .card-icon svg {
+            color: var(--color-dark);
+            width: 28px;
+            height: 28px;
+            stroke-width: 2.8; 
+        }
+
+        /* Card Content - New structure for informative module */
+        .card-content {
+            flex-grow: 1;
+            padding-top: 120px; /* Space for the header */
+        }
+
+        .concept-title {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #4b5563;
+            margin-bottom: 5px;
+            border-bottom: 2px solid;
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        .explanation {
+            font-size: 0.95em;
+            margin-bottom: 20px;
+            color: var(--color-dark);
+        }
+
+        .reference-box {
+            padding: 15px;
+            border-radius: 12px;
+            background-color: #f3f4f6;
+            border-left: 5px solid;
+            margin-top: 10px;
+        }
+
+        .reference-label {
+            font-weight: 600;
+            font-size: 0.85em;
+            color: #6b7280;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .regulation {
+            font-size: 0.8em;
+            font-style: italic;
+            font-weight: 500;
+            color: #4b5563;
+        }
+
+
+        /* Gradient Definitions for 5 Cards (New Set) */
+        
+        /* Card 1: Judi Online - Gold/Yellow (Span 2) */
+        .card-1 { border-left-color: #f59e0b; }
+        .card-1 .card-header { background: linear-gradient(135deg, #d97706 0%, #fcd34d 100%); }
+        .card-1 .concept-title { border-bottom-color: #d97706; }
+        .card-1 .reference-box { border-left-color: #d97706; }
+
+        /* Card 2: Poligami - Orange/Amber */
+        .card-2 { border-left-color: #f97316; }
+        .card-2 .card-header { background: linear-gradient(135deg, #ea580c 0%, #fb923c 100%); }
+        .card-2 .concept-title { border-bottom-color: #ea580c; }
+        .card-2 .reference-box { border-left-color: #ea580c; }
+
+        /* Card 3: Adaptif/Inovasi - Red/Maroon */
+        .card-3 { border-left-color: #ef4444; }
+        .card-3 .card-header { background: linear-gradient(135deg, #b91c1c 0%, #f87171 100%); }
+        .card-3 .concept-title { border-bottom-color: #b91c1c; }
+        .card-3 .reference-box { border-left-color: #b91c1c; }
+
+        /* Card 4: HDS/Pensiun - Pink/Magenta */
+        .card-4 { border-left-color: #d946ef; }
+        .card-4 .card-header { background: linear-gradient(135deg, #c026d3 0%, #f0abfc 100%); }
+        .card-4 .concept-title { border-bottom-color: #c026d3; }
+        .card-4 .reference-box { border-left-color: #c026d3; }
+
+        /* Card 5: Gratifikasi Narasumber - Teal/Cyan */
+        .card-5 { border-left-color: #14b8a6; }
+        .card-5 .card-header { background: linear-gradient(135deg, #0d9488 0%, #5eead4 100%); }
+        .card-5 .concept-title { border-bottom-color: #0d9488; }
+        .card-5 .reference-box { border-left-color: #0d9488; }
+
+
+        /* Footer Styling */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            border-top: 1px solid #e5e7eb;
+            font-size: 0.85em;
+            color: #6b7280;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            .card-span-2 {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Modul Integritas & Disiplin ASN</h1>
+            <p>5 Fokus Kritis: Etika, Disiplin, dan Anti-Korupsi | BPS Provinsi Sumatera Utara</p>
+        </header>
+
+        <section class="card-grid">
+
+            <!-- Card 1: Larangan Judi Online (Span 2 for emphasis) - Gold/Yellow Theme -->
+            <div class="card card-1 card-span-2">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i data-lucide="alert-triangle"></i>
+                    </div>
+                    <h2 class="card-title">Larangan: Judi Online & Sanksi Berat</h2>
+                </div>
+                <div class="card-content">
+                    <h3 class="concept-title">Potensi Sanksi Judi Online</h3>
+                    <p class="explanation">Sanksi disiplin yang berpotensi dikenakan kepada ASN yang terbukti terlibat dalam judi online adalah **Hukuman disiplin berat**, sesuai PP 94/2021 karena dianggap melanggar kewajiban dan dapat merusak citra instansi.</p>
+                    <div class="reference-box">
+                        <p class="reference-label"><i data-lucide="book-open" style="width:16px; height:16px;"></i>Regulasi & Referensi</p>
+                        <p class="regulation">PP No. 94 Tahun 2021 tentang Disiplin PNS (Pasal 11 Ayat (2) - Pelanggaran Berat).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Perkawinan/Perceraian (Poligami Tanpa Izin) - Orange/Amber Theme -->
+            <div class="card card-2">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i data-lucide="heart-crack"></i>
+                    </div>
+                    <h2 class="card-title">Perkawinan: Poligami Tanpa Izin</h2>
+                </div>
+                <div class="card-content">
+                    <h3 class="concept-title">Sanksi Poligami Tanpa Persetujuan</h3>
+                    <p class="explanation">Jika PNS pria terbukti melakukan poligami tanpa izin istri dan/atau izin PPK, sanksi disiplin yang dapat dikenakan adalah **Hukuman disiplin berat** (pemberhentian).</p>
+                    <div class="reference-box">
+                        <p class="reference-label"><i data-lucide="book-open" style="width:16px; height:16px;"></i>Regulasi & Referensi</p>
+                        <p class="regulation">PP No. 10 Tahun 1983 jo. PP No. 45 Tahun 1990 tentang Izin Perkawinan dan Perceraian bagi PNS.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: BerAKHLAK (Adaptif - Inovasi) - Red/Maroon Theme -->
+            <div class="card card-3">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i data-lucide="lightbulb"></i>
+                    </div>
+                    <h2 class="card-title">BerAKHLAK: Inovasi Mandiri</h2>
+                </div>
+                <div class="card-content">
+                    <h3 class="concept-title">Pencarian Efisiensi Kerja Baru</h3>
+                    <p class="explanation">ASN yang terus mencari cara baru untuk meningkatkan efisiensi kerja meskipun tidak ada perintah khusus mencerminkan prinsip **Inovasi**, yang merupakan panduan perilaku dari nilai **Adaptif**.</p>
+                    <div class="reference-box">
+                        <p class="reference-label"><i data-lucide="book-open" style="width:16px; height:16px;"></i>Regulasi & Referensi</p>
+                        <p class="regulation">Surat Edaran Menteri PANRB No. 20 Tahun 2021 tentang Core Values ASN (Nilai Adaptif).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Disiplin ASN (HDS - Hak Pensiun) - Pink/Magenta Theme -->
+            <div class="card card-4">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i data-lucide="briefcase-off"></i>
+                    </div>
+                    <h2 class="card-title">Disiplin: Pemberhentian HDS</h2>
+                </div>
+                <div class="card-content">
+                    <h3 class="concept-title">Hak Kepegawaian yang Hilang</h3>
+                    <p class="explanation">PNS yang dikenakan HDS (Pemberhentian Dengan Hormat Tidak Atas Permintaan Sendiri) tidak berhak mendapatkan hak kepegawaian berupa **Pensiun**, karena diberhentikan akibat pelanggaran disiplin berat.</p>
+                    <div class="reference-box">
+                        <p class="reference-label"><i data-lucide="book-open" style="width:16px; height:16px;"></i>Regulasi & Referensi</p>
+                        <p class="regulation">UU No. 20 Tahun 2023 tentang ASN dan peraturan pelaksana terkait hak kepegawaian.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Gratifikasi (Narasumber Dikecualikan) - Teal/Cyan Theme -->
+            <div class="card card-5">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+                    <h2 class="card-title">Gratifikasi: Uang Saku Narasumber</h2>
+                </div>
+                <div class="card-content">
+                    <h3 class="concept-title">Pengecualian Lapor Gratifikasi</h3>
+                    <p class="explanation">Menerima uang saku dan fasilitas transportasi dari pihak swasta saat menjadi narasumber wajib dilaporkan, kecuali jika **Tarif dan fasilitas tersebut berlaku umum dan sesuai standar** yang ditetapkan oleh instansi. Ini dianggap *dikecualikan*.</p>
+                    <div class="reference-box">
+                        <p class="reference-label"><i data-lucide="book-open" style="width:16px; height:16px;"></i>Regulasi & Referensi</p>
+                        <p class="regulation">Peraturan KPK No. 2 Tahun 2014 tentang Pedoman Pelaporan Gratifikasi (Pengecualian).</p>
+                    </div>
+                </div>
+            </div>
+
+
+        </section>
+
+        <footer>
+            Pahami Regulasi, Tingkatkan Kompetensi. © 2025 Tim Pengembangan Kompetensi dan Hukum BPS Provinsi Sumatera Utara
+        </footer>
+    </div>
+
+    <!-- Script to initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>
